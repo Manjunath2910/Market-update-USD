@@ -10,8 +10,11 @@ margin:0;
 padding:0;
 background:#000;
 overflow-x:hidden;
+
+/* IMPORTANT */
 width:100vw;
 min-height:100vh;
+
 display:flex;
 justify-content:center;
 align-items:flex-start;
@@ -19,8 +22,15 @@ align-items:flex-start;
 
 .card{
 
+width:min(95vw,1080px);
+height:min(95vw,1080px);
+aspect-ratio:1/1;
+
 width:1080px !important;
 height:1080px !important;
+
+max-width:none !important;
+min-width:1080px !important;
 
 margin:auto;
 
@@ -29,6 +39,7 @@ overflow:hidden;
 padding:40px;
 border-radius:0px;
 
+/* NEW PANDA MONEY THEME */
 background:
 linear-gradient(
 135deg,
@@ -63,12 +74,25 @@ display:flex;
 flex-direction:column;
 justify-content:space-between;
 
+
+
 background-size:cover;
 background-position:center;
 background-repeat:no-repeat;
 
-}
+display:flex;
+flex-direction:column;
+justify-content:space-between;
 
+color:#fff;
+
+box-sizing:border-box;
+
+/* VERY IMPORTANT */
+transform:none !important;
+
+
+}
 .card::after{
 content:"";
 
@@ -85,7 +109,6 @@ pointer-events:none;
 
 opacity:.35;
 }
-
 .coin{
 position:absolute;
 width:120px;
@@ -105,8 +128,13 @@ border:4px solid #f4e28a;
 
 z-index:10;
 overflow:hidden;
+
+transform:none !important;
+filter:none !important;
+box-shadow:none !important;
 }
 
+/* gold shine */
 .coin::before{
 content:"";
 position:absolute;
@@ -115,6 +143,7 @@ left:18px;
 width:35px;
 height:35px;
 border-radius:50%;
+
 background:rgba(255,255,255,.28);
 }
 
@@ -122,7 +151,6 @@ background:rgba(255,255,255,.28);
 position:relative;
 z-index:2;
 }
-
 .euro{
 top:90px;
 left:60px;
@@ -141,6 +169,12 @@ width:90px;
 height:90px;
 
 font-size:44px;
+
+box-shadow:
+0 0 20px rgba(255,215,0,.65),
+0 0 35px rgba(255,215,0,.25),
+inset 0 3px 8px rgba(255,255,255,.35),
+inset 0 -5px 10px rgba(0,0,0,.45);
 }
 
 .logo{
@@ -160,6 +194,24 @@ object-fit:contain;
 
 filter:
 drop-shadow(0 0 18px rgba(0,255,179,.35));
+}
+
+h1{
+background:linear-gradient(
+90deg,
+#d6b36a,
+#fff4c7,
+#d6b36a
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+h1 span{
+display:block;
+color:gold;
+text-shadow:0 0 20px gold;
 }
 
 .line{
@@ -212,8 +264,9 @@ background:#000000;
 box-shadow:
 0 0 25px rgba(255,215,0,.18),
 inset 0 0 15px rgba(255,255,255,.03);
-}
 
+transition:.3s ease;
+}
 .box h3{
 font-size:25px;
 color:gold;
@@ -233,7 +286,9 @@ display:flex;
 justify-content:center;
 align-items:center;
 font-size:55px;
-background:white;
+color:black;
+font-weight:bold;
+box-shadow:0 0 30px rgb(113, 110, 95);
 }
 
 .status{
@@ -252,9 +307,39 @@ color:#000000;
 
 border:2px solid #e5e5e5;
 
+box-shadow:
+0 0 20px rgba(255,255,255,.18);
+
 display:inline-flex;
 align-items:center;
 gap:16px;
+
+width:auto;
+max-width:max-content;
+}
+
+.footer{
+margin-top:38px;
+font-size:18px;
+letter-spacing:4px;
+color:#aaa;
+}
+
+.card::before{
+content:"";
+
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(
+120deg,
+transparent 0%,
+rgba(255,255,255,.03) 45%,
+transparent 100%
+);
+
+pointer-events:none;
 }
 
 .history-box{
@@ -385,12 +470,13 @@ font-weight:900;
 color:#0f172a;
 }
 
-
 .market-title{
 display:flex;
 flex-direction:column;
 align-items:center;
 margin-top:20px;
+
+transform:scale(1.05);
 }
 
 .market-title h1{
@@ -400,10 +486,55 @@ font-weight:900;
 letter-spacing:6px;
 line-height:1;
 
-color:#d6b36a;
+background:none !important;
+color:#d6b36a !important;
+
+text-shadow:
+0 0 5px rgba(214,179,106,.45),
+0 0 12px rgba(214,179,106,.25);
+
+filter:none !important;
+opacity:1;
+
+-webkit-text-fill-color:#d6b36a !important;
+-webkit-background-clip:unset !important;
+
+transform:translateZ(0);
+backface-visibility:hidden;
+-webkit-font-smoothing:antialiased;
 
 margin-top:10px;
 margin-bottom:50px;
+}
+
+
+
+.market-line::before,
+.market-line::after{
+content:"";
+
+position:absolute;
+top:50%;
+
+width:18px;
+height:18px;
+
+border-radius:50%;
+
+background:gold;
+
+transform:translateY(-50%);
+
+box-shadow:
+0 0 15px gold;
+}
+
+.market-line::before{
+display :none;
+}
+
+.market-line::after{
+display :none;
 }
 
 .download-btn{
@@ -418,25 +549,124 @@ background:linear-gradient(
 color:white;
 border:none;
 
-padding:12px 20px;
+padding:10px 18px;
 
 border-radius:14px;
 
-font-size:16px;
+font-size:14px;
 font-weight:600;
 
 cursor:pointer;
 
-margin-top:20px;
+letter-spacing:.4px;
+
+box-shadow:
+0 6px 18px rgba(0,0,0,.45),
+inset 0 1px 1px rgba(255,255,255,.08);
+
+transition:.3s ease;
+
+display:flex;
+align-items:center;
+gap:8px;
+
+/* LEFT SIDE */
+margin-top:1px;
 align-self:flex-start;
+
+z-index:999;
+}
+
+.download-btn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+0 10px 22px rgba(0,0,0,.55);
+
+}
+
+.download-btn:active{
+transform:scale(.96);
+}
+
+.download-btn span{
+    font-size: 20px;
+}
+
+@media(max-width:1100px){
+
+body{
+overflow:auto;
+}
+
+/* KEEP ORIGINAL SIZE */
+.card{
+
+width:1080px !important;
+height:1080px !important;
+
+min-width:1080px !important;
+min-height:1080px !important;
+
+max-width:1080px !important;
+max-height:1080px !important;
+
+transform:none !important;
+}
+
+}
+
+/* FIX MOBILE IMAGE EXPORT */
+
+.card{
+width:1080px !important;
+height:1080px !important;
+
+max-width:none !important;
+min-width:1080px !important;
+
+transform:scale(.32);
+transform-origin:top center;
+
+margin:auto;
+}
+
+/* MOBILE VIEW FIX */
+
+body{
+overflow-x:auto;
 }
 
 @media(max-width:768px){
 
-.card{
-zoom:0.55;
-margin:20px auto 120px auto;
+html,
+body{
+margin:0;
+padding:0;
+background:#000;
+overflow-x:auto;
+overflow-y:auto;
 }
+
+/* FULL CARD */
+
+.card{
+
+width:1080px !important;
+height:1080px !important;
+
+zoom:0.55;
+
+transform:none !important;
+
+margin:20px auto 120px auto;
+
+position:relative;
+
+}
+
+/* DOWNLOAD BUTTON */
 
 .download-btn{
 
@@ -451,6 +681,11 @@ z-index:9999;
 
 font-size:16px;
 padding:14px 24px;
+
+border-radius:12px;
+
 }
 
 }
+
+
