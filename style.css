@@ -6,64 +6,90 @@ font-family:Arial,sans-serif;
 }
 
 body{
+margin:0;
+padding:0;
 background:#000;
+overflow-x:hidden;
+width:100vw;
+min-height:100vh;
 display:flex;
 justify-content:center;
-align-items:center;
-min-height:100vh;
-overflow:auto;
-padding:20px;
+align-items:flex-start;
 }
 
 .card{
-width:min(95vw,1080px);
-height:min(95vw,1080px);
+
+width:1080px !important;
+height:1080px !important;
+
+margin:auto;
 
 position:relative;
 overflow:hidden;
 padding:40px;
-border-radius:25px;
+border-radius:0px;
 
 background:
-radial-gradient(circle at top left,
-rgba(0,255,120,.18) 0%,
-transparent 25%),
-
-radial-gradient(circle at top right,
-rgba(255,215,0,.12) 0%,
-transparent 22%),
-
-radial-gradient(circle at bottom right,
-rgba(0,255,100,.12) 0%,
-transparent 28%),
-
 linear-gradient(
 135deg,
-#000000 0%,
-#02150e 30%,
-#031f16 60%,
-#000000 100%
+rgba(0,20,18,0.96) 0%,
+rgba(0,35,30,0.94) 35%,
+rgba(0,18,15,0.97) 70%,
+rgba(0,0,0,0.98) 100%
+),
+
+radial-gradient(
+circle at top left,
+rgba(0,255,170,0.10),
+transparent 35%
+),
+
+radial-gradient(
+circle at bottom right,
+rgba(255,215,0,0.08),
+transparent 30%
 );
+
+background-color:#02110f;
 
 text-align:center;
 color:white;
 
 box-shadow:
-0 0 80px rgba(0,255,100,.15);
+0 0 60px rgba(0,255,170,.08),
+inset 0 0 40px rgba(255,255,255,.02);
 
 display:flex;
 flex-direction:column;
 justify-content:space-between;
 
-transform:scale(.88);
-transform-origin:center;
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
 }
+
+.card::after{
+content:"";
+
+position:absolute;
+inset:0;
+
+background-image:
+linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+background-size:80px 80px;
+
+pointer-events:none;
+
+opacity:.35;
+}
+
 .coin{
 position:absolute;
-
 width:120px;
 height:120px;
-
 border-radius:50%;
 
 display:flex;
@@ -72,23 +98,31 @@ align-items:center;
 
 font-size:65px;
 font-weight:bold;
-color:#fff;
+color:white;
 
-background:
-radial-gradient(circle at 30% 30%,
-#fff4b0,
-#ffd700 30%,
-#c69200 65%,
-#7a5200 100%);
+background:#d4af37;
+border:4px solid #f4e28a;
 
-border:4px solid rgba(255,255,255,.18);
-
-box-shadow:
-0 0 25px rgba(255,215,0,.55),
-0 0 50px rgba(255,215,0,.2),
-inset 0 4px 10px rgba(255,255,255,.35),
-inset 0 -6px 12px rgba(0,0,0,.4);
+z-index:10;
+overflow:hidden;
 }
+
+.coin::before{
+content:"";
+position:absolute;
+top:12px;
+left:18px;
+width:35px;
+height:35px;
+border-radius:50%;
+background:rgba(255,255,255,.28);
+}
+
+.coin span{
+position:relative;
+z-index:2;
+}
+
 .euro{
 top:90px;
 left:60px;
@@ -107,12 +141,6 @@ width:90px;
 height:90px;
 
 font-size:44px;
-
-box-shadow:
-0 0 20px rgba(255,215,0,.65),
-0 0 35px rgba(255,215,0,.25),
-inset 0 3px 8px rgba(255,255,255,.35),
-inset 0 -5px 10px rgba(0,0,0,.45);
 }
 
 .logo{
@@ -132,34 +160,6 @@ object-fit:contain;
 
 filter:
 drop-shadow(0 0 18px rgba(0,255,179,.35));
-}
-
-h1{
-font-size:70px;
-font-weight:900;
-letter-spacing:4px;
-margin-top:30px;
-margin-bottom:20px;
-
-background:linear-gradient(
-90deg,
-#878218,
-#cffff0,
-#00ffb3
-);
-
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
-
-text-shadow:
-0 0 14px rgba(255, 170, 0, 0.25);
-
-white-space:nowrap;
-}
-h1 span{
-display:block;
-color:gold;
-text-shadow:0 0 20px gold;
 }
 
 .line{
@@ -183,7 +183,7 @@ border-radius:10px;
 }
 
 .headline{
-font-size:28px;
+font-size:34px;
 line-height:1.5;
 color:#ddd;
 }
@@ -198,7 +198,7 @@ font-weight:bold;
 display:flex;
 justify-content:space-between;
 align-items:center;
-margin-top:80px;
+margin-top:85px;
 }
 
 .box{
@@ -206,17 +206,22 @@ width:290px;
 padding:35px;
 border-radius:20px;
 border:2px solid gold;
-background:rgba(255,255,255,.03);
+
+background:#000000;
+
+box-shadow:
+0 0 25px rgba(255,215,0,.18),
+inset 0 0 15px rgba(255,255,255,.03);
 }
 
 .box h3{
-font-size:24px;
+font-size:25px;
 color:gold;
 margin-bottom:18px;
 }
 
 .box span{
-font-size:55px;
+font-size:53px;
 font-weight:bold;
 }
 
@@ -228,13 +233,11 @@ display:flex;
 justify-content:center;
 align-items:center;
 font-size:55px;
-color:black;
-font-weight:bold;
-box-shadow:0 0 30px rgb(113, 110, 95);
+background:white;
 }
 
 .status{
-margin:80px auto 0 auto;
+margin:15px auto 0 auto;
 
 padding:18px 32px;
 
@@ -249,43 +252,13 @@ color:#000000;
 
 border:2px solid #e5e5e5;
 
-box-shadow:
-0 0 20px rgba(255,255,255,.18);
-
 display:inline-flex;
 align-items:center;
 gap:16px;
-
-width:auto;
-max-width:max-content;
-}
-
-.footer{
-margin-top:80px;
-font-size:18px;
-letter-spacing:4px;
-color:#aaa;
-}
-
-.card::before{
-content:"";
-
-position:absolute;
-inset:0;
-
-background:
-linear-gradient(
-120deg,
-transparent 0%,
-rgba(255,255,255,.03) 45%,
-transparent 100%
-);
-
-pointer-events:none;
 }
 
 .history-box{
-margin:35px auto;
+margin:100px auto;
 
 width:28%;
 max-height:250px;
@@ -344,7 +317,7 @@ linear-gradient(
 }
 
 .history-title{
-font-size:22px;
+font-size:20px;
 font-weight:900;
 
 letter-spacing:2px;
@@ -357,7 +330,7 @@ padding:0 0 15px 0;
 
 margin:0 0 18px 0;
 
-line-height:1;
+line-height:0;
 
 border-bottom:2px solid #cbd5e1;
 
@@ -412,67 +385,72 @@ font-weight:900;
 color:#0f172a;
 }
 
+
 .market-title{
 display:flex;
 flex-direction:column;
 align-items:center;
-margin-top:32px;
+margin-top:20px;
 }
 
 .market-title h1{
-font-size:clamp(28px,6vw,70px);
+
+font-size:50px;
 font-weight:900;
-letter-spacing:4px;
-color:gold;
-margin-bottom:12px;
-white-space:nowrap;
+letter-spacing:6px;
+line-height:1;
+
+color:#d6b36a;
+
+margin-top:10px;
+margin-bottom:50px;
 }
 
-.market-line{
-width: 700px;
-height:5px;
-
-border-radius:50px;
+.download-btn{
 
 background:linear-gradient(
-90deg,
-transparent 0%,
-#00ffb3 20%,
-#ffffff 50%,
-#00ffb3 80%,
-transparent 100%
+135deg,
+#111,
+#1f1f1f,
+#2d2d2d
 );
 
-box-shadow:
-0 0 20px rgba(0,255,179,.6);
+color:white;
+border:none;
 
-position:relative;
+padding:12px 20px;
+
+border-radius:14px;
+
+font-size:16px;
+font-weight:600;
+
+cursor:pointer;
+
+margin-top:20px;
+align-self:flex-start;
 }
 
-.market-line::before,
-.market-line::after{
-content:"";
+@media(max-width:768px){
 
-position:absolute;
-top:50%;
-
-width:18px;
-height:18px;
-
-border-radius:50%;
-
-background:gold;
-
-transform:translateY(-50%);
-
-box-shadow:
-0 0 15px gold;
+.card{
+zoom:0.55;
+margin:20px auto 120px auto;
 }
 
-.market-line::before{
-left:-10px;
+.download-btn{
+
+position:fixed;
+
+bottom:20px;
+left:50%;
+
+transform:translateX(-50%);
+
+z-index:9999;
+
+font-size:16px;
+padding:14px 24px;
 }
 
-.market-line::after{
-right:-10px;
 }
